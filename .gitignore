@@ -1,0 +1,7 @@
+# Local secrets — never commit
+firmware/sard_sensor/config.h
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
