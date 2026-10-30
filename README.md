@@ -4,7 +4,7 @@
 
 **منصة الشحن المبرد التشاركي مع رقابة لحظية على الجودة**
 
-![غلاف المشروع](docs/cover.png)
+![غلاف المشروع](cover.png)
 
 ## نبذة
 
@@ -21,21 +21,22 @@
 
 | المجلد | المحتوى |
 |---|---|
-| `demo/index.html` | ديمو المنصة: حجز مساحة، تتبع مباشر مع محاكاة عطل التبريد، جواز الجودة، لوحة الناقل |
-| `demo/truck-3d.html` | نموذج ثلاثي الأبعاد تفاعلي للشاحنة التشاركية |
-| `firmware/sard_sensor/` | كود المستشعر على ESP32 مع DHT22، بإنذار محلي وإرسال القراءات إلى الخادم |
-| `docs/` | تقرير المشروع (PDF) وصورة الغلاف |
+| `index.html` | ديمو المنصة: حجز مساحة، تتبع مباشر مع محاكاة عطل التبريد، جواز الجودة، لوحة الناقل |
+| `truck-3d.html` | نموذج ثلاثي الأبعاد تفاعلي للشاحنة التشاركية |
+| `sard_sensor.ino` و `config.example.h` | كود المستشعر على ESP32 مع DHT22، بإنذار محلي وإرسال القراءات إلى الخادم |
+| `SARD_Report_AR.pdf` و `cover.png` | تقرير المشروع (PDF) وصورة الغلاف |
 
 ## تشغيل الديمو
 
-افتح `demo/index.html` في المتصفح مباشرة، أو فعّل GitHub Pages من إعدادات المستودع ليصبح له رابط عام.
+افتح `index.html` في المتصفح مباشرة، أو فعّل GitHub Pages من إعدادات المستودع فيصبح الديمو هو الصفحة الرئيسية لرابط المشروع.
 
 ## تشغيل المستشعر
 
 1. ثبّت مكتبتي **DHT sensor library** و **Adafruit Unified Sensor** من مدير المكتبات في Arduino IDE.
-2. انسخ `config.example.h` باسم `config.h` واكتب فيه بيانات الشبكة ونطاق الحرارة.
-3. اختر لوحة **ESP32 Dev Module** وارفع الكود.
-4. افتح الشاشة التسلسلية على 115200. عند خروج الحرارة عن النطاق يضيء الثنائي ويعمل الطنان.
+2. ضع الملفين `sard_sensor.ino` و `config.example.h` في مجلد اسمه `sard_sensor` (شرط من Arduino IDE).
+3. انسخ `config.example.h` باسم `config.h` واكتب فيه بيانات الشبكة ونطاق الحرارة.
+4. اختر لوحة **ESP32 Dev Module** وارفع الكود.
+5. افتح الشاشة التسلسلية على 115200. عند خروج الحرارة عن النطاق يضيء الثنائي ويعمل الطنان.
 
 **التوصيل:** DHT22 على GPIO 4، الثنائي الضوئي على GPIO 2، الطنان على GPIO 15.
 
@@ -59,8 +60,8 @@
 
 **SARD Logistics** is a shared cold-chain shipping platform for small producers (beekeepers and farmers) in Dhahran Al-Janoub and the Asir region. It matches shipments with refrigerated trucks that have spare capacity or empty return trips, monitors temperature and humidity in real time with IoT sensors, alerts the driver and the shipment owner the moment readings leave the allowed range, and issues a **Digital Quality Passport** on delivery.
 
-- `demo/` — interactive web demo and 3D truck model (open in any browser)
-- `firmware/sard_sensor/` — ESP32 + DHT22 sensor node with local alarm and JSON upload
-- `docs/` — project report (Arabic, PDF)
+- `index.html`, `truck-3d.html` — interactive web demo and 3D truck model (open in any browser)
+- `sard_sensor.ino`, `config.example.h` — ESP32 + DHT22 sensor node with local alarm and JSON upload
+- `SARD_Report_AR.pdf` — project report (Arabic)
 
 Team: Hussein Mesfer Al-Wadai (trainee), supervised by Eng. Abdullah Mohammed Al-Wadai — Technical College, Dhahran Al-Janoub (TVTC).
