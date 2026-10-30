@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سَرْد ثلاثي الأبعاد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-bleed 3D stage, header overlay top-right, live readings card, control bar at bottom. Single night look in the report's palette. */
+:root{
+  --night:#071a26; --deep:#0b2a3c; --teal:#0e6e7e; --ice:#bfe6ee; --mint:#2fae7a; --amber:#e8a33d; --alert:#e2604f;
+  --panel:rgba(9,32,46,.78); --line:rgba(191,230,238,.22); --text:#eaf7fa; --mute:#9fc4cc;
+  --display:"Cairo","Tajawal",system-ui,sans-serif; --body:"Tajawal","Cairo",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--night);color:var(--text);font-family:var(--body);overflow:hidden;direction:rtl}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.brand h1{font-family:var(--display);font-weight:800;font-size:clamp(22px,4vw,32px);line-height:1.2;margin:0;text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:13px;letter-spacing:.3px}
+.card{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px);min-width:0}
+.read{display:grid;grid-template-columns:repeat(3,auto);gap:4px 16px;align-items:end}
+.read .k{font-size:11px;color:var(--mute)}
+.read .v{font-family:var(--display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.status{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(47,174,122,.18);color:var(--mint)}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.bad{background:rgba(226,96,79,.2);color:var(--alert)}
+.legend{position:fixed;inset-inline-start:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 92px);display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+.bar{position:fixed;bottom:0;inset-inline:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-top:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(to top,rgba(7,26,38,.9),rgba(7,26,38,0))}
+button{font-family:var(--body);font-weight:700;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+button.warn[aria-pressed="true"]{background:var(--alert);border-color:var(--alert)}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.hint{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));inset-inline:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+@media (max-width:520px){
+  .top{flex-direction:column}
+  .legend{top:auto;bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  button{font-size:13px;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-label="نموذج ثلاثي الأبعاد لشاحنة تبريد تشاركية"></div>
+
+<header class="top">
+  <div class="brand">
+    <h1>سَرْد اللوجستية</h1>
+    <p>شاحنة تبريد تشاركية بمستشعر جودة لحظي · ظهران الجنوب ← الرياض</p>
+  </div>
+  <div class="card" aria-live="polite">
+    <div class="read">
+      <span class="k">الحرارة</span><span class="k">الرطوبة</span><span class="k">الرحلة</span>
+      <span class="v" id="temp">4.6°C</span><span class="v" id="hum">87%</span><span class="v" id="km">0 km</span>
+    </div>
+    <div class="status" id="status"><i></i><span>جواز الجودة: مطابقة</span></div>
+  </div>
+</header>
+
+<div class="legend card" aria-label="أصحاب الشحنات">
+  <span><b style="background:#2fae7a"></b>مزارع فراولة</span>
+  <span><b style="background:#e8a33d"></b>منتج عسل</span>
+  <span><b style="background:#3aa6b9"></b>متجر خضار</span>
+  <span><b style="background:#c9d6db"></b>مساحة متاحة</span>
+</div>
+
+<div class="hint" id="hint">اسحب لتدوير النموذج · قرّب بإصبعين أو بعجلة الفأرة</div>
+
+<nav class="bar">
+  <button id="bDrive" aria-pressed="true">الرحلة تعمل</button>
+  <button id="bWall" aria-pressed="true">إظهار الحمولة</button>
+  <button id="bAlert" class="warn" aria-pressed="false">محاكاة ارتفاع الحرارة</button>
+  <button id="bView">زاوية أخرى</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x071a26);
+scene.fog = new THREE.Fog(0x071a26, 28, 70);
+
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
+const views = [[-11,6.5,12],[0,14,.01],[13,4,8],[-4,2.6,9]];
+let vi = 0; camera.position.set(...views[0]);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0,1.8,0); controls.enableDamping = true;
+controls.minDistance = 6; controls.maxDistance = 32; controls.maxPolarAngle = Math.PI*.49;
+controls.autoRotate = !reduce; controls.autoRotateSpeed = .6;
+controls.addEventListener('start',()=>{controls.autoRotate=false;document.getElementById('hint').hidden=true;});
+
+// lights
+scene.add(new THREE.HemisphereLight(0xbfe6ee, 0x0b2a3c, .75));
+const sun = new THREE.DirectionalLight(0xffffff, .9);
+sun.position.set(-8,14,10); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});
+scene.add(sun);
+
+const M = (c,o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.05},o));
+
+// ground and road
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200), M(0x0c2533,{roughness:1}));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(200,6), M(0x08151d,{roughness:.9}));
+road.rotation.x = -Math.PI/2; road.position.y = .01; road.receiveShadow = true; scene.add(road);
+const dashes = new THREE.Group(); scene.add(dashes);
+for(let i=-50;i<50;i+=4){ const d = new THREE.Mesh(new THREE.PlaneGeometry(2,.18), M(0xe8a33d,{emissive:0x5a3a10}));
+  d.rotation.x=-Math.PI/2; d.position.set(i,.02,0); dashes.add(d); }
+
+// scenery: mountains (Asir side) and city
+const scenery = new THREE.Group(); scene.add(scenery);
+const mtnMat = M(0x14607a,{flatShading:true,roughness:1});
+for(let i=0;i<18;i++){
+  const h = 4+Math.random()*7, m = new THREE.Mesh(new THREE.ConeGeometry(3+Math.random()*3,h,5), mtnMat);
+  m.position.set(-60+i*7+Math.random()*3, h/2, -16-Math.random()*10); scenery.add(m);
+}
+const cityMat = M(0x123e52,{roughness:.8});
+for(let i=0;i<22;i++){
+  const h = 2+Math.random()*7, b = new THREE.Mesh(new THREE.BoxGeometry(2,h,2), cityMat);
+  b.position.set(-60+i*5.6, h/2, 12+Math.random()*8); scenery.add(b);
+}
+
+// ---------- truck ----------
+const truck = new THREE.Group(); scene.add(truck);
+const L=8.4, W=2.6, H=2.8, base=.9;
+const white = M(0xf4fafb,{roughness:.4});
+function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;truck.add(m);return m;}
+// trailer shell: floor, roof, back wall, front wall, rear doors, far side
+box(L,.12,W,M(0x9fb8c0),0,base,0);
+box(L,.12,W,white,0,base+H,0);
+box(L,H,.08,white,0,base+H/2,-W/2);
+box(.1,H,W,white,-L/2,base+H/2,0);
+box(.1,H,W,white,L/2,base+H/2,0);
+// near wall (toggle)
+const nearMat = M(0xf4fafb,{roughness:.4,transparent:true,opacity:.12});
+const near = box(L,H,.06,nearMat,0,base+H/2,W/2); near.castShadow=false;
+// brand stripe on far wall outside
+box(L*.92,.32,.02,M(0x0e6e7e),0,base+.55,-W/2-.05);
+// chassis
+box(L+2.6,.3,1.6,M(0x1b2d36,{metalness:.4}),1.2,.62,0);
+// cab
+const cab = new THREE.Group(); truck.add(cab);
+const cabMat = M(0xe8a33d,{roughness:.35});
+let c = new THREE.Mesh(new THREE.BoxGeometry(2.2,2.3,W),cabMat); c.position.set(L/2+1.35,base+1.05,0); c.castShadow=true; cab.add(c);
+let glass = new THREE.Mesh(new THREE.BoxGeometry(.06,.9,W*.86),M(0x0b2a3c,{metalness:.6,roughness:.15})); glass.position.set(L/2+2.47,base+1.6,0); cab.add(glass);
+let side = new THREE.Mesh(new THREE.BoxGeometry(1.1,.8,.04),M(0x0b2a3c,{metalness:.6,roughness:.15})); side.position.set(L/2+1.7,base+1.6,W/2+.01); cab.add(side);
+const lampMat = M(0xfff4d6,{emissive:0xffe2a0,emissiveIntensity:.9});
+[-.9,.9].forEach(z=>{let l=new THREE.Mesh(new THREE.BoxGeometry(.05,.22,.4),lampMat);l.position.set(L/2+2.48,base+.4,z);cab.add(l);});
+// cooling unit on trailer front
+const cool = box(.5,1.2,1.6,M(0xbfe6ee),L/2+.3,base+H-.75,0);
+// wheels
+const wheels=[]; const wGeo=new THREE.CylinderGeometry(.55,.55,.42,24); wGeo.rotateX(Math.PI/2);
+const wMat=M(0x111c22,{roughness:.8}), hubMat=M(0xcfe3e8,{metalness:.6});
+[[-2.8],[-1.6],[2.6],[L/2+1.4]].forEach(([x])=>[1,-1].forEach(s=>{
+  const g=new THREE.Group(); g.position.set(x,.55,s*(W/2-.1)); truck.add(g);
+  const t=new THREE.Mesh(wGeo,wMat); t.castShadow=true; g.add(t);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.44,6).rotateX(Math.PI/2),hubMat); g.add(h);
+  wheels.push(g);
+}));
+
+// cargo
+function label(text,color){
+  const cv=document.createElement('canvas'); cv.width=512; cv.height=160; const x=cv.getContext('2d');
+  x.fillStyle='rgba(7,26,38,.85)'; x.beginPath(); x.roundRect?x.roundRect(8,8,496,144,40):x.rect(8,8,496,144); x.fill();
+  x.fillStyle=color; x.fillRect(8,8,26,144);
+  x.direction='rtl'; x.textAlign='center'; x.fillStyle='#eaf7fa'; x.font='700 64px Cairo, Tajawal, sans-serif';
+  x.fillText(text,270,104);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));
+  s.scale.set(2.2,.69,1); s.renderOrder=10; return s;
+}
+const cargo = new THREE.Group(); truck.add(cargo);
+function crates(color,x0,x1,rows,lab){
+  const mat=M(color,{roughness:.6}); const step=.62;
+  for(let x=x0;x<=x1;x+=step) for(let z=-W/2+.4;z<=W/2-.4;z+=.62) for(let r=0;r<rows;r++){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(.56,.5,.56),mat); b.position.set(x,base+.31+r*.52,z); b.castShadow=true; cargo.add(b);
+  }
+  const s=label(lab,'#'+color.toString(16).padStart(6,'0')); s.position.set((x0+x1)/2,base+H+.75,W/2+.2); cargo.add(s);
+}
+crates(0x2fae7a,-3.6,-1.8,3,'مزارع فراولة');
+crates(0xe8a33d,-1.1,.2,4,'منتج عسل');
+crates(0x3aa6b9,.9,2.4,2,'متجر خضار');
+// free space marker
+const free=new THREE.Mesh(new THREE.BoxGeometry(1.1,.04,W-.4),M(0xc9d6db,{transparent:true,opacity:.5}));
+free.position.set(3.3,base+.1,0); cargo.add(free);
+const fl=label('مساحة متاحة','#c9d6db'); fl.position.set(3.3,base+1.3,W/2+.2); cargo.add(fl);
+
+// sensor + pulse rings
+const sensorMat = M(0x2fae7a,{emissive:0x2fae7a,emissiveIntensity:.6});
+const sensor = box(.5,.24,.36,sensorMat,-.4,base+H+.2,0);
+const rings=[]; for(let i=0;i<3;i++){
+  const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.035,8,40),new THREE.MeshBasicMaterial({color:0x7fd0de,transparent:true}));
+  r.rotation.x=Math.PI/2; r.position.set(-.4,base+H+.35,0); r.userData.p=i/3; truck.add(r); rings.push(r);
+}
+// passport tag floating
+const tagCv=document.createElement('canvas'); tagCv.width=512; tagCv.height=200;
+const tagTex=new THREE.CanvasTexture(tagCv);
+const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,depthTest:false,transparent:true}));
+tag.scale.set(2.6,1.02,1); tag.position.set(-.4,base+H+2.1,0); tag.renderOrder=11; truck.add(tag);
+function drawTag(t,bad){
+  const x=tagCv.getContext('2d'); x.clearRect(0,0,512,200);
+  x.fillStyle=bad?'#e2604f':'#2fae7a'; x.beginPath(); x.roundRect?x.roundRect(6,6,500,188,46):x.rect(6,6,500,188); x.fill();
+  x.fillStyle='#fff'; x.direction='rtl'; x.textAlign='center';
+  x.font='700 46px Cairo, Tajawal, sans-serif'; x.fillText(bad?'تنبيه: خطر تلف':'جواز الجودة ✓',256,84);
+  x.direction='ltr'; x.font='800 60px Cairo, sans-serif'; x.fillText(t.toFixed(1)+'°C',256,160);
+  tagTex.needsUpdate=true;
+}
+
+// resize
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.fov = w<560?55:42; camera.updateProjectionMatrix();}
+addEventListener('resize',size); size();
+
+// UI state
+let driving=!reduce, alertOn=false, wallOpen=true, temp=4.6, hum=87, km=0, lastUi=0;
+const $=id=>document.getElementById(id);
+const setPressed=(b,v)=>b.setAttribute('aria-pressed',v);
+const bDrive=$('bDrive'), bWall=$('bWall'), bAlert=$('bAlert');
+setPressed(bDrive,driving); bDrive.textContent=driving?'إيقاف الرحلة':'تشغيل الرحلة';
+bDrive.onclick=()=>{driving=!driving;setPressed(bDrive,driving);bDrive.textContent=driving?'إيقاف الرحلة':'تشغيل الرحلة';};
+bWall.onclick=()=>{wallOpen=!wallOpen;setPressed(bWall,wallOpen);bWall.textContent=wallOpen?'إظهار الحمولة':'إغلاق الجدار';};
+bWall.textContent='إغلاق الجدار';
+bAlert.onclick=()=>{alertOn=!alertOn;setPressed(bAlert,alertOn);bAlert.textContent=alertOn?'إعادة التبريد':'محاكاة ارتفاع الحرارة';};
+$('bView').onclick=()=>{vi=(vi+1)%views.length;controls.autoRotate=false;targetCam=new THREE.Vector3(...views[vi]);};
+let targetCam=null;
+
+const clock=new THREE.Clock(); drawTag(temp,false);
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+  if(targetCam){camera.position.lerp(targetCam,.08); if(camera.position.distanceTo(targetCam)<.05) targetCam=null;}
+  // motion
+  if(driving){
+    const v=9*dt; km+=v*.9;
+    wheels.forEach(w=>w.rotation.z-=v/.55);
+    dashes.position.x=(dashes.position.x-v)%4;
+    scenery.children.forEach(o=>{o.position.x-=v*(o.position.z<0?.35:.6); if(o.position.x<-62) o.position.x+=124;});
+    truck.position.y=Math.sin(t*14)*.012;
+  }
+  // temperature model
+  const goal = alertOn?9.4:4.6+Math.sin(t*.7)*.35;
+  temp += (goal-temp)*dt*(alertOn?.35:.9);
+  hum += ((alertOn?78:87+Math.sin(t*.5)*1.5)-hum)*dt*.6;
+  const bad = temp>8;
+  // wall
+  nearMat.opacity += ((wallOpen?.12:1)-nearMat.opacity)*.12;
+  // sensor rings
+  rings.forEach(r=>{const p=(t*.6+r.userData.p)%1; r.scale.setScalar(1+p*2.4); r.material.opacity=(1-p)*.8;
+    r.material.color.set(bad?0xe2604f:0x7fd0de);});
+  sensorMat.color.set(bad?0xe2604f:0x2fae7a); sensorMat.emissive.set(bad?0xe2604f:0x2fae7a);
+  if(t-lastUi>.25){ lastUi=t; drawTag(temp,bad);
+    $('temp').textContent=temp.toFixed(1)+'°C'; $('hum').textContent=Math.round(hum)+'%'; $('km').textContent=Math.round(km)+' km';
+    const st=$('status'); st.classList.toggle('bad',bad);
+    st.querySelector('span').textContent= bad?'تنبيه: الحرارة خارج النطاق (2–8°)':'جواز الجودة: مطابقة';
+    $('temp').style.color = bad?'var(--alert)':'';
+  }
+  controls.update(); renderer.render(scene,camera); requestAnimationFrame(frame);
+}
+document.fonts && document.fonts.ready.then(()=>drawTag(temp,false));
+frame();
+})();
+</script>
+
+</body>
+</html>
