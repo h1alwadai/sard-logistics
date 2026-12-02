@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الابتكار والجدوى | سَرْد اللوجستية</title>
+<meta name="description" content="كيف تعمل المطابقة الذكية في سَرْد، وحاسبة التوفير في تكلفة الشحن المبرد، وخطة التجربة الميدانية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.flow .f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start;position:relative}
+.flow .f b{font-family:"Cairo",sans-serif;font-size:17px}
+.flow .f span{font-size:14px;color:var(--mute)}
+.flow .f i{font-style:normal;font-family:"Cairo",sans-serif;font-weight:800;color:var(--honey);font-size:13px}
+.flow .f.last{background:var(--green);color:#fff;border-color:var(--green)}.flow .f.last span{color:#d7e8df}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.mx{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+.mx table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.mx th,.mx td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.mx th{background:var(--greensoft);color:var(--green);font-family:"Cairo",sans-serif}
+.mx td.y{color:var(--green);font-weight:800}.mx td.n{color:var(--berry);font-weight:800}
+.mx tr.win td{background:#f2f8f4}
+.res{display:inline-block;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--green);color:#fff;font-size:13px}
+.res.no{background:var(--berrysoft);color:var(--berry)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.calc form{display:grid;gap:14px}
+.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.calc label small{font-weight:400;color:var(--mute);font-size:13px}
+.calc input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.out{background:var(--green);color:#fff;border-radius:22px;padding:24px;display:grid;gap:14px}
+.out .big{font-family:"Cairo",sans-serif;font-size:clamp(44px,7vw,68px);font-weight:800;color:var(--honey);line-height:1}
+.out .rows{display:grid;gap:8px}
+.out .rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}
+.out .rows b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:8px}
+.bars .l{font-size:13px;color:#d7e8df}
+.bars .t{height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:99px}
+.tl{display:grid;gap:14px}
+.tl .card{grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+.tl .card .when{grid-row:span 3;font-family:"Cairo",sans-serif;font-weight:800;background:var(--honeysoft);color:#9a6512;border-radius:14px;padding:10px 12px;text-align:center;min-width:110px;align-self:start}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b><small>SARD LOGISTICS</small></span></a>
+  <nav class="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="innovation.html" aria-current="page">الابتكار والجدوى</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></nav>
+  <button class="burger" aria-label="فتح القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="btn green" href="demo.html#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg> احجز مساحة</a>
+</div></header>
+
+<section class="band pagehero"><div class="wrap">
+  <span class="badge">الابتكار والجدوى</span>
+  <h1>مطابقة ذكية تعرف حرارة منتجك<span style="display:block;color:var(--honey)">وتوفير تحسبه بنفسك</span></h1>
+  <p class="lead">سَرْد لا يضع شحنتك في أي شاحنة فاضية. يبحث عن الحجرة التي تناسب حرارة منتجك، على المسار والموعد المناسبين، ثم يقسم التكلفة على قدر المساحة التي تستخدمها.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><span class="chip">آلية المطابقة الذكية</span><h2>أربعة شروط، ثم ترتيب</h2><p class="lead">عند كل طلب حجز، تفحص المنصة كل شاحنة متاحة بهذه الشروط بالترتيب. الشاحنة التي تسقط في شرط لا تنتقل إلى ما بعده.</p></div>
+  <div class="flow">
+    <div class="f"><i>الشرط 1</i><b>توافق الحرارة</b><span>نطاق حرارة الحجرة داخل النطاق الذي يتحمله المنتج، ولا يُخلط منتج يتضرر من البرد بمنتج يحتاج برودة قريبة من الصفر.</span></div>
+    <div class="f"><i>الشرط 2</i><b>المسار والموعد</b><span>الشاحنة متجهة إلى الوجهة أو تمر بها، وموعد التحميل ضمن نافذة صاحب الشحنة.</span></div>
+    <div class="f"><i>الشرط 3</i><b>المساحة والوزن</b><span>الشحنة تتسع في المساحة الشاغرة دون تجاوز الحمولة المسموحة.</span></div>
+    <div class="f"><i>الشرط 4</i><b>عمر المنتج</b><span>مدة الرحلة أقل من المدة التي يتحملها المنتج، فتُعطى المنتجات سريعة التلف الرحلات الأقصر.</span></div>
+    <div class="f last"><i>الترتيب</i><b>الأنسب أولاً</b><span>تُرتَّب الشاحنات الناجحة حسب السعر ومدة الرحلة وتقييم الناقل، ويرى صاحب الشحنة أفضلها في الأعلى.</span></div>
+  </div>
+  <p class="lead" style="margin-top:22px">ثم يأتي دور الذكاء الاصطناعي أثناء الرحلة: نموذج يقرأ قراءات المستشعر ويقارنها بطبيعة المنتج، فيتوقع خطر التلف وينبّه قبل وقوعه، لا بعده.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="head"><span class="chip">مثال تطبيقي</span><h2>ثلاث شحنات من ظهران الجنوب، أين تذهب كل منها؟</h2><p class="lead">اختر شحنة لترى كيف فحصت المنصة كل شاحنة، ولماذا اختارت واحدة ورفضت الأخرى.</p></div>
+  <div class="filters" role="group" aria-label="اختر شحنة" id="shipBtns"></div>
+  <div class="mx" id="mx"></div>
+  <p class="note">بيانات المثال توضيحية لشرح الآلية.</p>
+</div></section>
+
+<section class="band" id="calc"><div class="wrap">
+  <div class="head"><span class="chip">الجدوى الاقتصادية</span><h2>حاسبة التوفير</h2><p class="lead">بدل أن نعطيك نسبة جاهزة، احسبها بنفسك. أدخل تكلفة استئجار شاحنة تبريد كاملة وحجم شحنتك، وترى ما تدفعه مع سَرْد.</p></div>
+  <div class="calc">
+    <form id="cf" class="card" novalidate>
+      <label for="truck">تكلفة استئجار شاحنة تبريد كاملة للرحلة (ريال)<small>مثلاً من ظهران الجنوب إلى الرياض</small><input id="truck" type="number" min="1" step="50" value="2500" inputmode="numeric"></label>
+      <label for="cap">حمولة الشاحنة (كجم)<input id="cap" type="number" min="1" step="100" value="3000" inputmode="numeric"></label>
+      <label for="ship">حجم شحنتك (كجم)<input id="ship" type="number" min="1" step="10" value="400" inputmode="numeric"></label>
+      <label for="prem">علاوة الناقل على المساحة المشتركة (%)<small>ما يضيفه الناقل فوق حصتك العادلة من التكلفة</small><input id="prem" type="number" min="0" step="5" value="20" inputmode="numeric"></label>
+      <label for="fee">عمولة سَرْد (%)<input id="fee" type="number" min="0" step="1" value="10" inputmode="numeric"></label>
+      <p class="note" style="margin:0">القيم الافتراضية تقديرية للتوضيح، وليست أسعاراً معتمدة. عدّلها بأسعار ناقلين فعليين.</p>
+    </form>
+    <div class="out" aria-live="polite">
+      <div><div style="font-size:15px;color:#d7e8df">نسبة التوفير على صاحب الشحنة</div><div class="big" id="pct">0%</div></div>
+      <div class="rows">
+        <div><span>تدفع وحدك (شاحنة كاملة)</span><b id="alone"></b></div>
+        <div><span>تدفع مع سَرْد</span><b id="withS"></b></div>
+        <div><span>سعر الكيلو مع سَرْد</span><b id="perkg"></b></div>
+        <div><span>يكسب الناقل من المساحة التي كانت فارغة</span><b id="carrier"></b></div>
+      </div>
+      <div class="bars">
+        <div class="l">التكلفة وحدك</div><div class="t"><i style="width:100%;background:#cfe3d8"></i></div>
+        <div class="l">التكلفة مع سَرْد</div><div class="t"><i id="barS" style="background:var(--honey)"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h3>من أين يأتي التوفير؟</h3><p>صاحب الشحنة الصغيرة يدفع حصته من المساحة فقط، بدل تكلفة شاحنة كاملة يملأ جزءاً منها.</p></div>
+    <div class="card"><h3>لماذا يقبل الناقل؟</h3><p>المساحة الفارغة ورحلة العودة لا تدرّ عليه شيئاً اليوم، وكل كيلو يُحجز فيها دخل إضافي.</p></div>
+    <div class="card"><h3>وما لا تظهره الحاسبة</h3><p>الشحنة التي لا تتلف. خسارة 140 خلية نحل أو حمولة فراولة أكبر بكثير من فرق أجرة النقل.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="pilot"><div class="wrap">
+  <div class="head"><span class="chip">قابلية التنفيذ</span><h2>النموذج الأولي وخطة التجربة الميدانية</h2><p class="lead">ما هو جاهز اليوم، وما سنختبره على الطريق.</p></div>
+  <div class="grid3">
+    <a class="card" href="demo.html" style="text-decoration:none"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><h3>جاهز: ديمو التطبيق</h3><p>حجز مساحة، وتتبع مباشر مع محاكاة عطل التبريد، وجواز الجودة، ولوحة الناقل.</p></a>
+    <div class="card"><div class="ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg></div><h3>جاهز: كود المستشعر</h3><p>ESP32 مع مستشعر DHT22، ينبّه بضوء وصوت عند خروج الحرارة عن النطاق، ويرسل القراءات عبر الشبكة.</p></div>
+    <a class="card" href="truck-3d.html" style="text-decoration:none"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>جاهز: النموذج ثلاثي الأبعاد</h3><p>شاحنة تشاركية تفاعلية تعرض الحجرات والمستشعر ومحاكاة ارتفاع الحرارة.</p></a>
+  </div>
+  <div class="tl" style="margin-top:22px">
+    <div class="card"><span class="when">المرحلة 1<br>اختبار معملي</span><h3>صندوق تبريد في معمل الكلية</h3><p>تشغيل المستشعر داخل صندوق تبريد، ورفع الحرارة عمداً، وقياس سرعة وصول التنبيه إلى اللوحة.</p></div>
+    <div class="card"><span class="when">المرحلة 2<br>رحلة حقيقية</span><h3>مستشعر على شاحنة تبريد من المحافظة</h3><p>رحلة واحدة مع نحّال أو مزارع من ظهران الجنوب، وتسجيل الحرارة والرطوبة طوال الطريق، وإصدار جواز الجودة من البيانات الفعلية.</p></div>
+    <div class="card"><span class="when">المرحلة 3<br>تجربة ثلاثة أشهر</span><h3>عدد محدود من المنتجين والناقلين</h3><p>قياس التوفير الفعلي مقارنة بأسعارهم المعتادة، ونسبة إشغال رحلات العودة، والحالات التي منع فيها التنبيه خسارة.</p></div>
+  </div>
+</div></section>
+
+<section class="band greenband"><div class="wrap split">
+  <div style="display:grid;gap:10px"><h2>جرّب الآلية بنفسك</h2><p class="lead">احجز شحنة في الديمو، ثم حاكِ عطل التبريد وشاهد التنبيه وجواز الجودة.</p></div>
+  <a class="btn honey" href="demo.html#book">افتح ديمو التطبيق</a>
+</div></section>
+<script>
+{
+const ships=[
+ {id:'s1',n:'فراولة 400 كجم إلى الرياض',min:1,max:4,to:'الرياض',kg:400,life:48},
+ {id:'s2',n:'طماطم 600 كجم إلى الرياض',min:10,max:15,to:'الرياض',kg:600,life:96},
+ {id:'s3',n:'رمان 300 كجم إلى جدة',min:5,max:8,to:'جدة',kg:300,life:240}
+];
+const trucks=[
+ {n:'شاحنة أ: ظهران الجنوب ← الرياض',set:3,via:['الرياض'],free:800,hrs:11,price:3.8},
+ {n:'شاحنة ب: خميس مشيط ← الرياض',set:12,via:['الرياض'],free:900,hrs:10,price:3.2},
+ {n:'شاحنة ج: أبها ← جدة',set:6,via:['جدة'],free:250,hrs:8,price:3.5},
+ {n:'شاحنة د: أبها ← جدة ← مكة',set:7,via:['جدة','مكة'],free:700,hrs:9,price:3.9}
+];
+function check(s,t){
+  const c=[t.set>=s.min&&t.set<=s.max, t.via.includes(s.to), t.free>=s.kg, t.hrs<s.life];
+  return c;
+}
+function draw(id){
+  const s=ships.find(x=>x.id===id);
+  const rows=trucks.map(t=>({t,c:check(s,t)}));
+  const ok=rows.filter(r=>r.c.every(Boolean)).sort((a,b)=>a.t.price-b.t.price);
+  const best=ok[0]&&ok[0].t;
+  const cell=v=>v?'<td class="y">✓</td>':'<td class="n">✗</td>';
+  document.getElementById('mx').innerHTML='<table><thead><tr><th>الشاحنة</th><th>الحرارة (حجرة '+'/ مطلوب '+s.min+'° إلى '+s.max+'°)</th><th>الوجهة</th><th>المساحة</th><th>عمر المنتج</th><th>النتيجة</th></tr></thead><tbody>'+
+   rows.map(r=>'<tr'+(r.t===best?' class="win"':'')+'><td>'+r.t.n+'<br><small style="color:var(--mute)">حجرة '+r.t.set+'° · شاغر '+r.t.free+' كجم · '+r.t.hrs+' ساعة · '+r.t.price+' ريال/كجم</small></td>'+r.c.map(cell).join('')+
+   '<td>'+(r.t===best?'<span class="res">الاختيار الأنسب</span>':(r.c.every(Boolean)?'<span class="res" style="background:var(--honey);color:#1d1305">بديل</span>':'<span class="res no">مستبعدة</span>'))+'</td></tr>').join('')+'</tbody></table>';
+}
+const bx=document.getElementById('shipBtns');
+bx.innerHTML=ships.map((s,i)=>'<button data-id="'+s.id+'" aria-pressed="'+(i===0)+'">'+s.n+'</button>').join('');
+bx.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{bx.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.id);}));
+draw('s1');
+
+const $=id=>document.getElementById(id), n=id=>Math.max(0,parseFloat($(id).value)||0);
+const fmt=v=>Math.round(v).toLocaleString('en-US')+' ريال';
+function calc(){
+  const truck=n('truck'),cap=Math.max(1,n('cap')),ship=Math.min(n('ship'),cap),prem=n('prem')/100,fee=n('fee')/100;
+  const share=truck/cap*ship, carrierGets=share*(1+prem), withS=carrierGets*(1+fee);
+  const pct=truck>0?Math.max(0,1-withS/truck):0;
+  $('pct').textContent=Math.round(pct*100)+'%';
+  $('alone').textContent=fmt(truck); $('withS').textContent=fmt(withS);
+  $('perkg').textContent=(ship?withS/ship:0).toFixed(2)+' ريال';
+  $('carrier').textContent=fmt(carrierGets);
+  $('barS').style.width=Math.min(100,truck?withS/truck*100:0)+'%';
+}
+document.getElementById('cf').addEventListener('input',calc);
+document.getElementById('cf').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+<footer class="foot band"><div class="wrap">
+  <div>
+    <a class="logo" href="index.html"><i style="background:rgba(255,255,255,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b></span></a>
+    <p style="margin-top:12px;max-width:48ch">منصة شحن مبرد تشاركي تنطلق من عسير وظهران الجنوب: سلسلة تبريد موثّقة من المزرعة إلى المدينة.</p>
+    <p style="margin-top:10px">مشروع المتدرب حسين مسفر الوادعي، بإشراف المهندس عبدالله محمد الوادعي. الكلية التقنية بظهران الجنوب. هاكاثون «رواد التقنية» 2026.</p>
+  </div>
+  <div><h3>الموقع</h3><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="innovation.html">الابتكار والجدوى</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></div>
+  <div><h3>المشروع</h3><a href="demo.html">ديمو التطبيق</a><a href="truck-3d.html">النموذج ثلاثي الأبعاد</a><a href="SARD_Report_AR.pdf">تقرير المشروع (PDF)</a><a href="https://github.com/h1alwadai/sard-logistics">المستودع على GitHub</a></div>
+</div></footer>
+<script src="common.js"></script>
+</body>
+</html>
