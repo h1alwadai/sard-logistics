@@ -40,7 +40,7 @@ img,svg{max-width:100%}
 .menu a:hover{color:var(--green)}
 .top .btn{min-height:42px;padding:0 18px}
 .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
-@media(max-width:900px){
+@media(max-width:1180px){
   .burger{display:grid;place-items:center;margin-inline-start:auto}
   .menu{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
   .menu.open{display:flex}
