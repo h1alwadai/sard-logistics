@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات القرى | سَرْد اللوجستية</title>
+<meta name="description" content="ديمو تجميع طلبات صغار المزارعين والنحّالين من القرى في رحلة مبرّدة واحدة، مع سجل حرارة يرفعه السائق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.orders{display:grid;gap:8px}
+.ord{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.ord input{width:20px;height:20px;accent-color:var(--green)}
+.ord b{font-family:"Cairo",sans-serif;font-size:16px}
+.ord small{display:block;color:var(--mute);font-size:13px}
+.ord .kg{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.g-cold{background:#2d8a9a}.g-mid{background:#e8a33d}.g-warm{background:#c8324a}.g-bees{background:#12553f}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:14px}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;background:#e9f1ec}
+.mapbox svg{display:block;width:100%;height:auto;direction:ltr}
+.tripc{border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.tripc h3{font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tripc .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.tripc .meta b{color:var(--ink)}
+.tripc table{width:100%;border-collapse:collapse;font-size:14px}
+.tripc td,.tripc th{padding:6px 4px;border-bottom:1px dashed var(--line);text-align:right}
+.tripc th{color:var(--mute);font-weight:500}
+.tripc td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.save{color:var(--green);font-weight:800}
+.log{display:grid;gap:8px}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.entry .ph{width:44px;height:44px;border-radius:10px;background:#1d2b25;display:grid;place-items:center;color:#7fe0b0;font-family:"Cairo",sans-serif;font-weight:800;font-size:13px;direction:ltr}
+.entry .t{font-family:"Cairo",sans-serif;font-weight:800;font-size:20px;direction:ltr}
+.entry.bad{border-color:var(--berry);background:var(--berrysoft)}.entry.bad .t{color:var(--berry)}
+.entry.miss{border-style:dashed;border-color:var(--berry)}
+.alert{display:none;gap:10px;align-items:flex-start;background:var(--berrysoft);border:1px solid var(--berry);color:var(--berry);border-radius:14px;padding:12px 14px;font-weight:700}
+.alert.on{display:flex}
+.alert p{color:var(--ink);font-weight:400;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tools button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.tools button.warn{border-color:var(--berry);color:var(--berry)}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b><small>SARD LOGISTICS</small></span></a>
+  <nav class="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="village.html" aria-current="page">طلبات القرى</a><a href="innovation.html">الابتكار والجدوى</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></nav>
+  <button class="burger" aria-label="فتح القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="btn green" href="demo.html#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg> احجز مساحة</a>
+</div></header>
+
+<section class="band pagehero"><div class="wrap">
+  <span class="badge">ديمو التطبيق · طلبات القرى</span>
+  <h1>طلبات صغيرة من قرى متفرقة<span style="display:block;color:var(--honey)">في رحلة مبرّدة واحدة</span></h1>
+  <p class="lead">هذه طلبات مزارعين ونحّالين من قرى ظهران الجنوب، كل منها أصغر من أن تأتي من أجله شاحنة. اختر الطلبات واضغط «اجمع الطلبات»، وشاهد كيف يوزعها التطبيق على رحلات حسب الوجهة ونوع التبريد، ويرتب مسار الشاحنة بين القرى.</p>
+</div></section>
+
+<section class="band"><div class="wrap app">
+  <div class="panel">
+    <h2 style="font-size:24px">طلبات هذا الأسبوع</h2>
+    <div class="orders" id="orders"></div>
+    <div class="tools"><button class="pri" id="go" type="button">اجمع الطلبات</button><button id="all" type="button">تحديد الكل</button></div>
+    <p class="note" style="margin:0">الطلبات والقرى والمسافات أمثلة توضيحية لشرح الفكرة.</p>
+  </div>
+  <div class="panel">
+    <h2 style="font-size:24px">الرحلات المجمّعة</h2>
+    <div class="mapbox"><svg id="map" viewBox="0 0 600 360" role="img" aria-label="مخطط القرى ومسار الشاحنة"></svg></div>
+    <div id="trips" style="display:grid;gap:12px"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="log"><div class="wrap app">
+  <div style="display:grid;gap:12px;align-content:start">
+    <span class="chip" style="justify-self:start">سجل الحرارة بلا أجهزة</span>
+    <h2>السائق يسجّل، والتطبيق يراقب</h2>
+    <p class="lead">عند التحميل وكل ساعتين، يصوّر السائق شاشة الحرارة الموجودة في شاحنته من التطبيق. يُحفظ الرقم مع الوقت والموقع. إن خرجت الحرارة عن نطاق المنتج، أو تأخر التسجيل، يصل تنبيه فوري لأصحاب الشحنات.</p>
+    <div class="tools">
+      <button class="pri" id="addOk" type="button">سجّل قراءة جديدة</button>
+      <button class="warn" id="addHot" type="button">محاكاة حرارة مرتفعة</button>
+      <button class="warn" id="miss" type="button">محاكاة تأخر السائق</button>
+      <button id="reset" type="button">إعادة</button>
+    </div>
+    <p class="note" style="margin:0">رحلة توضيحية: حجرة باردة، فراولة وتين، النطاق المطلوب من 1° إلى 4°.</p>
+  </div>
+  <div class="panel">
+    <div class="alert" id="alert" role="alert"><span>⚠</span><div><span id="aT"></span><p id="aP"></p></div></div>
+    <div class="log" id="logList"></div>
+  </div>
+</div></section>
+
+<section class="band greenband"><div class="wrap split">
+  <div style="display:grid;gap:10px"><h2>وبعد الوصول: جواز الجودة</h2><p class="lead">يُبنى من سجل الرحلة نفسه، ويشاركه المزارع مع المشتري في المدينة.</p></div>
+  <a class="btn honey" href="demo.html#passport">شاهد جواز الجودة في الديمو</a>
+</div></section>
+<script>
+{
+const V={c:{n:'نقطة التجميع',x:300,y:250},a:{n:'قرية (أ)',x:110,y:90},b:{n:'قرية (ب)',x:200,y:60},j:{n:'قرية (ج)',x:470,y:80},d:{n:'قرية (د)',x:520,y:200},h:{n:'قرية (هـ)',x:90,y:250},w:{n:'قرية (و)',x:420,y:310}};
+const G={cold:{n:'حجرة باردة',r:'1° إلى 4°'},mid:{n:'حجرة معتدلة',r:'5° إلى 8°'},warm:{n:'حجرة أدفأ',r:'10° إلى 15°'},bees:{n:'نقل خلايا نحل',r:'10° إلى 18°'}};
+const O=[
+ {p:'فراولة',v:'a',kg:60,g:'cold',to:'الرياض'},{p:'تين',v:'b',kg:40,g:'cold',to:'الرياض'},{p:'فراولة',v:'j',kg:120,g:'cold',to:'الرياض'},
+ {p:'طماطم',v:'d',kg:200,g:'warm',to:'الرياض'},{p:'خيار',v:'a',kg:150,g:'warm',to:'الرياض'},
+ {p:'رمان',v:'h',kg:90,g:'mid',to:'جدة'},{p:'فلفل',v:'b',kg:70,g:'mid',to:'جدة'},
+ {p:'خلايا نحل (20 خلية)',v:'w',kg:300,g:'bees',to:'حائل'}
+];
+const TRUCK=2500,CAP=3000,PREM=.2,FEE=.1,PERKG=TRUCK/CAP*(1+PREM)*(1+FEE),KMU=.12,KMCOST=2.5;
+const ol=document.getElementById('orders');
+ol.innerHTML=O.map((o,i)=>'<label class="ord"><input type="checkbox" data-i="'+i+'" checked><span><b><span class="dot g-'+o.g+'"></span>'+o.p+'</b><small>'+V[o.v].n+' · إلى '+o.to+' · '+G[o.g].n+'</small></span><span class="kg">'+o.kg+' كجم</span></label>').join('');
+const d=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+function route(vs){ // nearest neighbour from collection point, back to it
+  let cur=V.c,left=[...new Set(vs)].map(k=>V[k]),path=[V.c],len=0;
+  while(left.length){left.sort((a,b)=>d(cur,a)-d(cur,b));const n=left.shift();len+=d(cur,n);path.push(n);cur=n;}
+  len+=d(cur,V.c);path.push(V.c);return{path,km:len*KMU};
+}
+const COL={cold:'#2d8a9a',mid:'#e8a33d',warm:'#c8324a',bees:'#12553f'};
+function drawMap(trips){
+  let s='<rect width="600" height="360" fill="#e9f1ec"/><path d="M0 330 C150 300 260 340 600 290" stroke="#cfe0d6" stroke-width="26" fill="none"/>';
+  trips.forEach((t,i)=>{const pts=t.r.path.map(p=>(p.x+i*3)+','+(p.y+i*3)).join(' ');s+='<polyline points="'+pts+'" fill="none" stroke="'+COL[t.g]+'" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>';});
+  Object.entries(V).forEach(([k,p])=>{const c=k==='c';s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(c?12:8)+'" fill="'+(c?'#12553f':'#fff')+'" stroke="#12553f" stroke-width="3"/><text x="'+p.x+'" y="'+(p.y-16)+'" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="700" font-size="15" fill="#17261f">'+p.n+'</text>';});
+  document.getElementById('map').innerHTML=s;
+}
+function go(){
+  const sel=[...ol.querySelectorAll('input:checked')].map(x=>O[+x.dataset.i]);
+  const groups={};sel.forEach(o=>{const k=o.to+'|'+o.g;(groups[k]=groups[k]||[]).push(o);});
+  const trips=Object.entries(groups).map(([k,os])=>{const [to,g]=k.split('|');return{to,g,os,kg:os.reduce((a,o)=>a+o.kg,0),r:route(os.map(o=>o.v))};});
+  drawMap(trips);
+  const box=document.getElementById('trips');
+  if(!trips.length){box.innerHTML='<p class="note">اختر طلباً واحداً على الأقل.</p>';return;}
+  box.innerHTML=trips.map(t=>{const pick=t.r.km*KMCOST, kg=t.kg;
+    const rows=t.os.map(o=>{const c=o.kg*PERKG+pick*o.kg/kg;return'<tr><td>'+o.p+'<br><small style="color:var(--mute)">'+V[o.v].n+'</small></td><td class="num">'+o.kg+' كجم</td><td class="num">'+Math.round(c)+' ريال</td><td class="num save">'+Math.round((1-c/TRUCK)*100)+'%</td></tr>';}).join('');
+    return '<div class="tripc" style="border-inline-start:5px solid '+COL[t.g]+'"><h3><span class="dot g-'+t.g+'"></span>رحلة إلى '+t.to+' · '+G[t.g].n+' ('+G[t.g].r+')</h3>'+
+    '<div class="meta"><span>المزارعون: <b>'+t.os.length+'</b></span><span>الحمولة: <b>'+kg+' كجم</b></span><span>مسار التجميع: <b>'+t.r.path.slice(1,-1).map(p=>p.n).join('، ')+'</b> ثم نقطة التجميع</span><span>نحو <b>'+Math.round(t.r.km)+' كم</b> بين القرى</span></div>'+
+    '<div class="bar"><i style="width:'+Math.max(3,Math.min(100,kg/CAP*100))+'%;background:'+COL[t.g]+'"></i></div>'+
+    '<table><thead><tr><th>الطلب</th><th>الكمية</th><th>يدفع مع سَرْد</th><th>التوفير</th></tr></thead><tbody>'+rows+'</tbody></table></div>';}).join('')+
+    '<p class="note">التوفير مقارنة باستئجار شاحنة تبريد كاملة بـ '+TRUCK.toLocaleString('en-US')+' ريال لكل مزارع وحده. الأسعار تقديرية للتوضيح، ومفصّلة في <a href="innovation.html#calc">حاسبة التوفير</a>.</p>';
+}
+document.getElementById('go').onclick=go;
+document.getElementById('all').onclick=()=>{ol.querySelectorAll('input').forEach(x=>x.checked=true);go();};
+go();
+
+// driver log
+const L=document.getElementById('logList'),A=document.getElementById('alert');
+let t0=new Date();t0.setHours(21,0,0,0);let entries=[];
+const hh=m=>{const x=new Date(t0.getTime()+m*60000);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');};
+const places=['ظهران الجنوب · التحميل','طريق أبها','خميس مشيط','بيشة','رنية','الخرمة','الدوادمي','الرياض'];
+function render(){
+  L.innerHTML=entries.slice().reverse().map(e=>e.miss?'<div class="entry miss"><div class="ph">--</div><div><b>لم يُسجَّل في موعده</b><br><small style="color:var(--mute)">كان مستحقاً الساعة '+e.at+'</small></div><div class="t">?</div></div>':
+   '<div class="entry'+(e.bad?' bad':'')+'"><div class="ph">'+e.t.toFixed(1)+'°</div><div><b>'+e.pl+'</b><br><small style="color:var(--mute)">'+e.at+' · صورة لشاشة الحرارة · '+(e.bad?'خارج النطاق':'ضمن النطاق')+'</small></div><div class="t">'+e.t.toFixed(1)+'°</div></div>').join('');
+}
+function alertOn(t,p){A.classList.add('on');document.getElementById('aT').textContent=t;document.getElementById('aP').textContent=p;}
+function add(temp){const i=entries.filter(e=>!e.miss).length+entries.filter(e=>e.miss).length;const at=hh(i*120);const pl=places[Math.min(i,places.length-1)];const bad=temp>4||temp<1;entries.push({t:temp,at,pl,bad});
+  if(bad)alertOn('تنبيه: الحرارة '+temp.toFixed(1)+'° خارج النطاق','وصل التنبيه إلى السائق وأصحاب الشحنات الثلاث في هذه الحجرة، مع موقع الشاحنة قرب '+pl+'. اقتراح: التوقف وفحص وحدة التبريد.');
+  else A.classList.remove('on');render();}
+function reset(){entries=[];A.classList.remove('on');add(2.6);add(2.9);add(3.1);}
+document.getElementById('addOk').onclick=()=>add(2.2+Math.random()*1.4);
+document.getElementById('addHot').onclick=()=>add(7.5+Math.random()*2);
+document.getElementById('miss').onclick=()=>{const i=entries.length;entries.push({miss:true,at:hh(i*120)});alertOn('تنبيه: تأخر تسجيل الحرارة','لم يرفع السائق قراءة الساعة '+hh(i*120)+'. أُرسل له تذكير، وأُبلغ أصحاب الشحنات.');render();};
+document.getElementById('reset').onclick=reset;
+reset();
+}
+</script>
+<footer class="foot band"><div class="wrap">
+  <div>
+    <a class="logo" href="index.html"><i style="background:rgba(255,255,255,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b></span></a>
+    <p style="margin-top:12px;max-width:48ch">منصة شحن مبرد تشاركي تنطلق من عسير وظهران الجنوب: سلسلة تبريد موثّقة من المزرعة إلى المدينة.</p>
+    <p style="margin-top:10px">مشروع المتدرب حسين مسفر الوادعي، بإشراف المهندس عبدالله محمد الوادعي. الكلية التقنية بظهران الجنوب. هاكاثون «رواد التقنية» 2026.</p>
+  </div>
+  <div><h3>الموقع</h3><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="village.html">طلبات القرى</a><a href="innovation.html">الابتكار والجدوى</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></div>
+  <div><h3>المشروع</h3><a href="demo.html">ديمو التطبيق</a><a href="truck-3d.html">النموذج ثلاثي الأبعاد</a><a href="SARD_Report_AR.pdf">تقرير المشروع (PDF)</a><a href="https://github.com/h1alwadai/sard-logistics">المستودع على GitHub</a></div>
+</div></footer>
+<script src="common.js"></script>
+</body>
+</html>
