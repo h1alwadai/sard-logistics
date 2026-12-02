@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المساحات المبرّدة المتاحة | سَرْد اللوجستية</title>
+<meta name="description" content="رحلات تبريد قادمة من عسير وظهران الجنوب بمساحات شاغرة تُحجز بالكيلوجرام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b><small>SARD LOGISTICS</small></span></a>
+  <nav class="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="spaces.html" aria-current="page">المساحات المتاحة</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق والتواصل</a></nav>
+  <button class="burger" aria-label="فتح القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="btn green" href="demo.html#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg> احجز مساحة</a>
+</div></header>
+
+<section class="band pagehero"><div class="wrap">
+  <span class="badge">مساحات متاحة الآن</span>
+  <h1>رحلات مبرّدة قادمة من عسير</h1>
+  <p class="lead">اختر الرحلة المتجهة إلى وجهتك، وتأكد أن نطاق حرارتها يناسب منتجك، ثم احجز المساحة التي تحتاجها فقط.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="filters" role="group" aria-label="تصفية حسب الحجرة">
+    <button data-room="all" aria-pressed="true">كل الرحلات</button>
+    <button data-room="cold" aria-pressed="false">حجرة باردة: فراولة، تين</button>
+    <button data-room="mid" aria-pressed="false">حجرة معتدلة: رمان، فلفل</button>
+    <button data-room="warm" aria-pressed="false">حجرة أدفأ: طماطم، خيار</button>
+    <button data-room="bees" aria-pressed="false">نقل خلايا نحل</button>
+  </div>
+  <div class="grid3" id="trips"></div>
+  <p class="note">الرحلات والأسعار أمثلة توضيحية لطريقة العرض، وليست رحلات قائمة. زر الحجز يفتح ديمو التطبيق.</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <div class="head"><span class="chip">قبل أن تحجز</span><h2>ما الذي يحدث بعد الحجز؟</h2></div>
+  <div class="grid3"><div class="card"><div class="ic "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>تأكيد الحجز</h3><p>يصلك تأكيد بموعد التحميل ونقطته، ومساحتك محجوزة بالكيلوجرام.</p></div><div class="card"><div class="ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg></div><h3>مستشعر مع شحنتك</h3><p>يُثبَّت المستشعر عند التحميل، وتبدأ متابعة الحرارة والرطوبة لحظياً.</p></div><div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>جواز جودة عند الاستلام</h3><p>تقرير رقمي بسجل الرحلة كاملاً تشاركه مع المشتري.</p></div></div>
+</div></section>
+<script>
+{
+const trips=[
+ {from:'ظهران الجنوب',to:'الرياض',when:'الأحد · 10 مساءً',hrs:'قرابة 11 ساعة',free:420,cap:1200,range:'1° إلى 4°',room:'cold',items:'فراولة، تين',price:'3.8',tag:'مساحة جزئية'},
+ {from:'أبها',to:'جدة',when:'الاثنين · 6 صباحاً',hrs:'قرابة 8 ساعات',free:650,cap:1000,range:'5° إلى 8°',room:'mid',items:'رمان، فلفل',price:'3.5',tag:'رحلة عودة'},
+ {from:'ظهران الجنوب',to:'حائل',when:'الأربعاء · مساءً',hrs:'قرابة 16 ساعة',free:300,cap:900,range:'10° إلى 18°',room:'bees',items:'خلايا نحل',price:'4.6',tag:'نقل خلايا نحل'},
+ {from:'خميس مشيط',to:'الرياض',when:'الخميس · فجراً',hrs:'قرابة 10 ساعات',free:500,cap:1100,range:'10° إلى 15°',room:'warm',items:'طماطم، خيار',price:'3.2',tag:'رحلة عودة'},
+ {from:'ظهران الجنوب',to:'جدة',when:'الجمعة · ليلاً',hrs:'قرابة 9 ساعات',free:260,cap:800,range:'1° إلى 4°',room:'cold',items:'فراولة',price:'3.9',tag:'مساحة جزئية'},
+ {from:'أبها',to:'الدمام',when:'السبت · ظهراً',hrs:'قرابة 15 ساعة',free:700,cap:1200,range:'5° إلى 8°',room:'mid',items:'رمان',price:'4.4',tag:'رحلة عودة'}
+];
+const box=document.getElementById('trips'); const limit=+(box.dataset.limit||99);
+function draw(room){
+  box.innerHTML=trips.filter(t=>room==='all'||t.room===room).slice(0,limit).map(t=>'<article class="trip">'+
+   '<div class="tt"><b>'+t.from+' ← '+t.to+'</b><span class="tag">'+t.tag+'</span></div>'+
+   '<div class="bd"><dl><div><dt>الموعد</dt><dd>'+t.when+'</dd></div><div><dt>المدة</dt><dd>'+t.hrs+'</dd></div>'+
+   '<div><dt>نطاق الحرارة</dt><dd>'+t.range+'</dd></div><div><dt>السعر</dt><dd>'+t.price+' ريال/كجم</dd></div></dl>'+
+   '<div><dt style="font-size:12px;color:var(--mute)">المساحة المتاحة: '+t.free+' كجم من '+t.cap+' · تناسب: '+t.items+'</dt><div class="bar"><i style="width:'+Math.round((1-t.free/t.cap)*100)+'%"></i></div></div>'+
+   '<a class="btn green" href="demo.html#book">احجز في هذه الرحلة</a></div></article>').join('');
+}
+draw('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.room);}));
+}
+</script><footer class="foot band"><div class="wrap">
+  <div>
+    <a class="logo" href="index.html"><i style="background:rgba(255,255,255,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b></span></a>
+    <p style="margin-top:12px;max-width:48ch">منصة شحن مبرد تشاركي تنطلق من عسير وظهران الجنوب: سلسلة تبريد موثّقة من المزرعة إلى المدينة.</p>
+    <p style="margin-top:10px">مشروع المتدرب حسين مسفر الوادعي، بإشراف المهندس عبدالله محمد الوادعي. الكلية التقنية بظهران الجنوب. هاكاثون «رواد التقنية» 2026.</p>
+  </div>
+  <div><h3>الموقع</h3><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق والتواصل</a></div>
+  <div><h3>المشروع</h3><a href="demo.html">ديمو التطبيق</a><a href="truck-3d.html">النموذج ثلاثي الأبعاد</a><a href="SARD_Report_AR.pdf">تقرير المشروع (PDF)</a><a href="https://github.com/h1alwadai/sard-logistics">المستودع على GitHub</a></div>
+</div></footer>
+<script src="common.js"></script>
+</body>
+</html>
