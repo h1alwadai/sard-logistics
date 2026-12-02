@@ -12,7 +12,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>سَرْد اللوجستية</b><small>SARD LOGISTICS</small></span></a>
-  <nav class="menu" aria-label="القائمة الرئيسية"><a href="index.html" aria-current="page">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="innovation.html">الابتكار والجدوى</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></nav>
+  <nav class="menu" aria-label="القائمة الرئيسية"><a href="index.html" aria-current="page">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="village.html">طلبات القرى</a><a href="innovation.html">الابتكار والجدوى</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></nav>
   <button class="burger" aria-label="فتح القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="btn green" href="demo.html#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg> احجز مساحة</a>
 </div></header>
@@ -33,11 +33,11 @@
     <div style="display:grid;gap:18px;justify-items:start">
       <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg> من عسير وظهران الجنوب إلى المدن الكبرى</span>
       <h1>مساحة في شاحنة مبرّدة<span>بحجم شحنتك فقط</span></h1>
-      <p class="lead">احجز جزءاً من شاحنة تبريد متجهة إلى وجهتك، وتابع حرارة شحنتك ورطوبتها لحظة بلحظة، واستلم جواز جودة رقمياً يثبت سلامة منتجك، من المزرعة إلى سوق المدينة.</p>
-      <div class="ctas"><a class="btn honey" href="spaces.html">استعرض المساحات المتاحة</a><a class="btn ghost" href="demo.html#track">شاهد لوحة التتبّع</a></div>
+      <p class="lead">تطبيق يجمع طلبات صغار المزارعين والنحّالين في القرى والمناطق النائية، ويضعها في رحلة مبرّدة واحدة متجهة إلى المدينة. تدفع على قدر شحنتك، وتتابع سجل حرارتها، وتستلم جواز جودة رقمياً عند الوصول.</p>
+      <div class="ctas"><a class="btn honey" href="spaces.html">استعرض المساحات المتاحة</a><a class="btn ghost" href="village.html">جرّب تجميع طلبات القرية</a></div>
     </div>
     <div class="live" aria-live="polite">
-      <div class="t"><span>قراءة لحظية · مثال توضيحي</span><b class="pulse">● مباشر</b></div>
+      <div class="t"><span>سجل حرارة الرحلة · مثال توضيحي</span><b class="pulse">● آخر تسجيل قبل 40 دقيقة</b></div>
       <h3>شحنة فراولة · ظهران الجنوب ← الرياض</h3>
       <div class="row"><div><span>حرارة الشحنة</span><b id="lt">2.4°</b></div><div><span>الرطوبة</span><b id="lh">88%</b></div></div>
       <span class="ok"><i></i>ضمن النطاق المطلوب 1° إلى 4°</span>
@@ -45,8 +45,8 @@
   </div>
   <div class="facts">
     <div class="fact"><b>ادفع على قدر شحنتك</b><span>بالكيلوجرام، بدل شاحنة كاملة</span></div>
-    <div class="fact"><b>تنبيه قبل التلف</b><span>للسائق وصاحب الشحنة فور أي خطر</span></div>
-    <div class="fact"><b>جواز جودة رقمي</b><span>سجل الرحلة كاملاً عند الاستلام</span></div>
+    <div class="fact"><b>نجمع طلبات قريتك</b><span>عدة مزارعين في رحلة مبرّدة واحدة</span></div>
+    <div class="fact"><b>سجل حرارة وجواز جودة</b><span>بلا أجهزة: يسجّل السائق من التطبيق</span></div>
   </div>
 </div></section>
 
@@ -63,12 +63,22 @@
   </div>
 </div></section>
 
+<section class="band greenband" id="villages"><div class="wrap">
+  <div class="head"><span class="chip" style="background:rgba(255,255,255,.14);color:#fff">الفكرة الأساسية</span><h2>من القرية إلى المدينة في رحلة واحدة</h2><p class="lead">لا تأتي شاحنة مبرّدة إلى قرية نائية من أجل خمسين كيلو. لكن عشرة مزارعين في قرى متجاورة يصنعون معاً حمولة تستحق الرحلة.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>يطلب كل مزارع من جواله</h3><p>المنتج والكمية وموعد الجاهزية، ولو كانت صناديق قليلة.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><h3>يجمع التطبيق الطلبات</h3><p>يضم الطلبات المتقاربة في المكان والموعد ونوع التبريد في رحلة واحدة، مع نقطة تجميع قريبة.</p></div>
+    <div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>شاحنة واحدة للجميع</h3><p>يمر الناقل بنقطة التجميع أو بالمزارع على مسار مرتب، ويقسم الجميع التكلفة على قدر شحناتهم.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:22px"><a class="btn honey" href="village.html">جرّب تجميع طلبات القرية</a></div>
+</div></section>
+
 <section class="band alt" id="how"><div class="wrap">
   <div class="head"><span class="chip">كيف يعمل</span><h2>من المزرعة إلى السوق في أربع خطوات</h2></div>
   <div class="grid4">
     <div class="card step"><b>1</b><h3>احجز مساحتك</h3><p>حدد المنتج وكميته ووجهته، فتظهر لك الشاحنات المتجهة إليها ومساحاتها الشاغرة.</p></div>
-    <div class="card step"><b>2</b><h3>تحميل موثّق</h3><p>يُثبَّت المستشعر مع الشحنة لحظة التحميل، ويبدأ سجل الرحلة فوراً.</p></div>
-    <div class="card step"><b>3</b><h3>مراقبة لحظية</h3><p>تتابع أنت والناقل القراءات في لوحة واحدة، مع تنبيه مبكر عند أي خطر.</p></div>
+    <div class="card step"><b>2</b><h3>تحميل موثّق</h3><p>يصوّر السائق الشحنة وشاشة حرارة الشاحنة من التطبيق لحظة التحميل، ويبدأ سجل الرحلة.</p></div>
+    <div class="card step"><b>3</b><h3>سجل حرارة أثناء الطريق</h3><p>يسجّل السائق الحرارة كل ساعتين بصورة، ويصلك تنبيه إن تأخر التسجيل أو خرجت الحرارة عن النطاق.</p></div>
     <div class="card step"><b>4</b><h3>جواز الجودة</h3><p>عند الاستلام يصدر تقرير رقمي موثّق تشاركه مع المشتري لإثبات سلامة المنتج.</p></div>
   </div>
 </div></section>
@@ -77,8 +87,8 @@
   <div class="head"><span class="chip">التقنية</span><h2>تبريد تشاركي مع إثبات رقمي</h2></div>
   <div class="grid3">
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div><h3>شحن تشاركي ذكي</h3><p>تحجز المساحة التي تحتاجها داخل شاحنة تبريد متجهة إلى وجهتك.</p><ul><li>حجز بالكيلوجرام</li><li>استثمار رحلات العودة الفارغة</li><li>مطابقة الشحنة مع الحجرة المناسبة لحرارتها</li></ul></div>
-    <div class="card"><div class="ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg></div><h3>جواز جودة رقمي</h3><p>مستشعر ESP32 يرافق الشحنة ويسجّل الحرارة والرطوبة والاهتزاز.</p><ul><li>سجل قراءات كامل لكل رحلة</li><li>تنبيه فوري عند تجاوز النطاق</li><li>رمز تحقق يُشارك مع المشتري</li></ul></div>
-    <div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/></svg></div><h3>تنبؤ بخطر التلف</h3><p>نموذج ذكاء اصطناعي يقارن القراءات بطبيعة المنتج قبل أن تتأثر الجودة.</p><ul><li>تنبيه مبكر قبل التلف</li><li>توصيات لتصحيح الحرارة</li><li>تقارير أداء لكل ناقل</li></ul></div>
+    <div class="card"><div class="ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg></div><h3>سجل حرارة وجواز جودة</h3><p>بلا أجهزة إضافية: يصوّر السائق شاشة الحرارة الموجودة في الشاحنة من التطبيق.</p><ul><li>تسجيل كل ساعتين بالصورة والوقت والموقع</li><li>تنبيه عند التأخر أو خروج الحرارة</li><li>مستشعر ESP32 اختياري في مرحلة لاحقة</li></ul></div>
+    <div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/></svg></div><h3>تجميع وترتيب ذكي</h3><p>خوارزميات تجمع الطلبات الصغيرة المتوافقة وترتب مسار الشاحنة بين القرى.</p><ul><li>تجميع حسب المكان والموعد ونوع التبريد</li><li>أقصر مسار بين المزارع ونقطة التجميع</li><li>توقع مواسم الطلب لكل محصول</li></ul></div>
   </div>
   <div class="ctas" style="margin-top:22px"><a class="btn green" href="innovation.html">كيف تعمل المطابقة الذكية</a><a class="btn line" href="innovation.html#calc">احسب توفيرك</a></div>
 </div></section>
@@ -144,7 +154,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{k++;
     <p style="margin-top:12px;max-width:48ch">منصة شحن مبرد تشاركي تنطلق من عسير وظهران الجنوب: سلسلة تبريد موثّقة من المزرعة إلى المدينة.</p>
     <p style="margin-top:10px">مشروع المتدرب حسين مسفر الوادعي، بإشراف المهندس عبدالله محمد الوادعي. الكلية التقنية بظهران الجنوب. هاكاثون «رواد التقنية» 2026.</p>
   </div>
-  <div><h3>الموقع</h3><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="innovation.html">الابتكار والجدوى</a><a href="demo.html#track">تتبّع الشحنة</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></div>
+  <div><h3>الموقع</h3><a href="index.html">الرئيسية</a><a href="spaces.html">المساحات المتاحة</a><a href="village.html">طلبات القرى</a><a href="innovation.html">الابتكار والجدوى</a><a href="carriers.html">للناقلين</a><a href="plans.html">خطط التوسع</a><a href="contact.html">الفريق</a></div>
   <div><h3>المشروع</h3><a href="demo.html">ديمو التطبيق</a><a href="truck-3d.html">النموذج ثلاثي الأبعاد</a><a href="SARD_Report_AR.pdf">تقرير المشروع (PDF)</a><a href="https://github.com/h1alwadai/sard-logistics">المستودع على GitHub</a></div>
 </div></footer>
 <script src="common.js"></script>
