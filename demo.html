@@ -244,7 +244,7 @@ let sim;
 function newSim(){
   const b=TYPES[ship.type].base;
   sim={p:0,t:b,h:62,hist:[],fail:false,paused:false,alerted:false,violations:0,start:Date.now(),log:[]};
-  addLog('تم تحميل الشحنة وتثبيت المستشعر');
+  addLog('تم تحميل الشحنة وبدء سجل الحرارة');
 }
 function stamp(){const d=new Date();return d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false});}
 function addLog(t,bad){sim.log.unshift({t,bad,at:stamp()});renderLog();}
