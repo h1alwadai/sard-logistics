@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سَرْد · منصة الشحن المبرد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: phone-first app shell — sticky header, one view at a time, bottom tab bar. Cold-chain palette: deep sea navy, glacier ice, field green, honey amber. */
+:root{
+  --bg:#eef5f7; --surface:#ffffff; --surface2:#f4f9fa; --ink:#12262f; --mute:#5c7079; --line:#d6e5ea;
+  --navy:#0b2a3c; --teal:#0e6e7e; --tealsoft:#dcf0f4; --mint:#1f9e6c; --mintsoft:#e2f5ec;
+  --honey:#d48d22; --honeysoft:#fbefd9; --alert:#cf4b3c; --alertsoft:#fbe5e2;
+  --display:"Cairo","Tajawal",system-ui,sans-serif; --body:"Tajawal","Cairo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#081a24; --surface:#0f2532; --surface2:#132d3b; --ink:#e8f4f7; --mute:#94b3bc; --line:#21414f;
+  --navy:#061620; --teal:#3aa6b9; --tealsoft:#123845; --mint:#3cc78f; --mintsoft:#123a2d;
+  --honey:#eba844; --honeysoft:#3a2c14; --alert:#ef6b5b; --alertsoft:#3e1d1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#081a24; --surface:#0f2532; --surface2:#132d3b; --ink:#e8f4f7; --mute:#94b3bc; --line:#21414f;
+  --navy:#061620; --teal:#3aa6b9; --tealsoft:#123845; --mint:#3cc78f; --mintsoft:#123a2d;
+  --honey:#eba844; --honeysoft:#3a2c14; --alert:#ef6b5b; --alertsoft:#3e1d1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;direction:rtl;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hwrap{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:#9fd2dc}
+.demo-tag{font-size:11px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 10px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding-block:16px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:22px} h2{font-size:17px} h3{font-size:15px}
+.sub{color:var(--mute);margin:2px 0 14px;font-size:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){.grid2{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+input,select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hint{font-size:12px;color:var(--mute);font-weight:500}
+.btn{font-family:var(--display);font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--alert)}
+.btn.ok{background:var(--mint)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--tealsoft);color:var(--teal)}
+.chip.ok{background:var(--mintsoft);color:var(--mint)} .chip.bad{background:var(--alertsoft);color:var(--alert)} .chip.honey{background:var(--honeysoft);color:var(--honey)}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.truck{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface)}
+.truck.best{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset}
+.ticon{width:44px;height:44px;border-radius:12px;background:var(--tealsoft);display:grid;place-items:center}
+.cap{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.cap b{display:block;height:100%;background:var(--teal)}
+.price{font-family:var(--display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{display:block;font-family:var(--body);font-size:11px;color:var(--mute);font-weight:500;text-align:left}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.kpi .k{font-size:12px;color:var(--mute)}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.banner{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;background:var(--alertsoft);color:var(--alert);border:1px solid var(--alert)}
+.banner b{font-family:var(--display)}
+.banner p{margin:2px 0 0;color:var(--ink);font-size:14px}
+.log{list-style:none;margin:0;padding:0;font-size:13px}
+.log li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.log time{color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;min-width:44px}
+.chartbox{overflow-x:auto}
+svg{direction:ltr} svg text{font-family:var(--body)}
+.pass{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.pass .ph{background:var(--navy);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pass .ph h2{color:#fff}
+.seal{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:14px 16px}
+.facts div{background:var(--surface2);border-radius:10px;padding:8px 10px;min-width:0}
+.facts span{display:block;font-size:12px;color:var(--mute)}
+.facts b{font-size:14px}
+nav.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:6}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a[aria-current="page"]{color:var(--teal)}
+.dot{position:relative}
+.dot.on::after{content:"";position:absolute;top:-2px;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--alert)}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.truck,.panel{transition:border-color .2s}.pulse{animation:p 1.4s infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+
+<header><div class="hwrap">
+  <div class="logo">سَرْد <small>الشحن المبرد التشاركي</small></div>
+  <a class="demo-tag" href="index.html" style="color:#fff;text-decoration:none">الموقع الرئيسي ←</a>
+</div></header>
+
+<main>
+  <!-- ============ BOOK ============ -->
+  <section id="v-book" hidden>
+    <h1>احجز مساحة مبرّدة</h1>
+    <p class="sub">أدخل شحنتك، ونطابقها مع شاحنات تبريد متجهة إلى وجهتك ولديها مساحة شاغرة.</p>
+    <form id="bookForm" class="panel stack" novalidate>
+      <div class="grid2">
+        <label for="fType">نوع الشحنة
+          <select id="fType">
+            <option value="bees">خلايا نحل</option>
+            <option value="straw" selected>فراولة طازجة</option>
+            <option value="pomegranate">رمان</option>
+            <option value="fig">تين</option>
+            <option value="tomato">طماطم</option>
+            <option value="cucumber">خيار</option>
+            <option value="pepper">فلفل</option>
+            <option value="frozen">فراولة مجمّدة</option>
+          </select>
+        </label>
+        <label for="fQty">الكمية (صناديق)
+          <input id="fQty" type="number" min="1" max="400" value="60" inputmode="numeric">
+        </label>
+        <label for="fFrom">من
+          <select id="fFrom"><option>ظهران الجنوب</option><option>أبها</option><option>خميس مشيط</option></select>
+        </label>
+        <label for="fTo">إلى
+          <select id="fTo"><option selected>الرياض</option><option>جدة</option><option>حائل</option><option>الدمام</option></select>
+        </label>
+        <label for="fMin">أدنى حرارة مسموحة °م
+          <input id="fMin" type="number" step="1" value="1" inputmode="decimal">
+        </label>
+        <label for="fMax">أعلى حرارة مسموحة °م
+          <input id="fMax" type="number" step="1" value="4" inputmode="decimal">
+        </label>
+      </div>
+      <p class="hint">يحدد صاحب الشحنة نطاق الحرارة المناسب لمنتجه. القيم الظاهرة أمثلة قابلة للتعديل.</p>
+      <button class="btn" type="submit">ابحث عن شاحنة</button>
+    </form>
+    <div id="results" class="stack" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ============ TRACK ============ -->
+  <section id="v-track" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div><h1 id="tTitle">تتبع الشحنة</h1><p class="sub" id="tSub" style="margin-bottom:0"></p></div>
+      <span class="chip ok" id="tChip"><i></i><span>ضمن النطاق</span></span>
+    </div>
+
+    <div id="alertBox" style="margin-top:12px" hidden>
+      <div class="banner" role="alert">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="pulse" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div><b id="alertTitle">تنبيه: الحرارة تتجاوز النطاق</b><p id="alertText"></p></div>
+      </div>
+    </div>
+
+    <div class="panel stack" style="margin-top:12px">
+      <svg viewBox="0 0 640 96" width="100%" aria-label="مسار الرحلة">
+        <line x1="40" y1="44" x2="600" y2="44" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
+        <line id="rDone" x1="600" y1="44" x2="600" y2="44" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="600" cy="44" r="9" fill="var(--mint)"/><circle cx="40" cy="44" r="9" fill="var(--honey)"/>
+        <text x="600" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" id="rFrom">ظهران الجنوب</text>
+        <text x="40" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" id="rTo">حائل</text>
+        <g id="rTruck" transform="translate(600 24)">
+          <rect x="-20" y="-12" width="30" height="20" rx="3" fill="var(--teal)"/>
+          <path d="M-20 -6 h-10 l-6 7 v7 h16z" fill="var(--honey)"/>
+          <circle cx="-26" cy="9" r="4" fill="var(--ink)"/><circle cx="3" cy="9" r="4" fill="var(--ink)"/>
+        </g>
+      </svg>
+      <div class="kpis">
+        <div class="kpi"><div class="k">الحرارة</div><div class="v" id="kT">--</div></div>
+        <div class="kpi"><div class="k">الرطوبة</div><div class="v" id="kH">--</div></div>
+        <div class="kpi"><div class="k">الرحلة</div><div class="v" id="kP">0%</div></div>
+      </div>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 640 200" width="100%" style="min-width:420px" aria-label="سجل الحرارة"></svg></div>
+      <div class="row">
+        <button class="btn warn" id="bFail" type="button">محاكاة عطل التبريد</button>
+        <button class="btn ghost" id="bPause" type="button">إيقاف مؤقت</button>
+        <button class="btn ghost" id="bRestart" type="button">إعادة الرحلة</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h2>سجل التنبيهات</h2>
+      <ul class="log" id="log"></ul>
+    </div>
+  </section>
+
+  <!-- ============ PASSPORT ============ -->
+  <section id="v-pass" hidden>
+    <h1>جواز الجودة الرقمي</h1>
+    <p class="sub">يصدر تلقائياً من سجل الرحلة، ويثبت ظروف الشحنة من التحميل حتى الاستلام.</p>
+    <div class="pass">
+      <div class="ph">
+        <div><h2>جواز الجودة</h2><div style="font-size:12px;color:#9fd2dc" id="pId"></div></div>
+        <div class="seal" id="pSeal"></div>
+      </div>
+      <div class="facts" id="pFacts"></div>
+      <div style="padding:0 16px 16px" class="chartbox"><svg id="pChart" viewBox="0 0 640 170" width="100%" style="min-width:420px"></svg></div>
+      <div style="display:flex;gap:14px;align-items:center;padding:0 16px 16px">
+        <svg id="pCode" width="84" height="84" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="رمز تحقق تجريبي"></svg>
+        <div style="font-size:13px;color:var(--mute)">رمز تحقق تجريبي. في النسخة الكاملة يمسحه المستلم فيفتح سجل الرحلة الأصلي على المنصة.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARRIER ============ -->
+  <section id="v-carrier" hidden>
+    <h1>لوحة الناقل</h1>
+    <p class="sub">رحلاتك القادمة، والمساحة الشاغرة في كل رحلة، والحجوزات التي جاءتك عبر سَرْد.</p>
+    <div class="kpis" style="margin-bottom:12px">
+      <div class="kpi"><div class="k">رحلات هذا الشهر</div><div class="v">9</div></div>
+      <div class="kpi"><div class="k">إشغال العودة</div><div class="v">71%</div></div>
+      <div class="kpi"><div class="k">دخل إضافي</div><div class="v" style="font-size:18px">7,450</div></div>
+    </div>
+    <div class="stack" id="trips"></div>
+    <p class="note">أرقام لوحة الناقل أمثلة توضيحية لطريقة عرض البيانات.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="أقسام المنصة"><div class="in">
+  <a href="#book" data-v="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="13" height="10" rx="1.5"/><path d="M16 10h3l2 3v4h-5"/><path d="M8 11v4M6 13h4"/></svg>حجز</a>
+  <a href="#track" data-v="track" class="dot" id="navTrack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 11v5"/></svg>التتبع</a>
+  <a href="#passport" data-v="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>جواز الجودة</a>
+  <a href="#carrier" data-v="carrier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>الناقل</a>
+</div></nav>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const TYPES={
+  bees:{name:'خلايا نحل',min:10,max:18,base:14},
+  straw:{name:'فراولة طازجة',min:1,max:4,base:2.4},
+  pomegranate:{name:'رمان',min:5,max:8,base:6.4},
+  fig:{name:'تين',min:0,max:4,base:2},
+  tomato:{name:'طماطم',min:10,max:15,base:12},
+  cucumber:{name:'خيار',min:10,max:13,base:11.4},
+  pepper:{name:'فلفل',min:7,max:10,base:8.4},
+  frozen:{name:'فراولة مجمّدة',min:-22,max:-15,base:-18}
+};
+const DIST={'الرياض':1050,'جدة':760,'حائل':1500,'الدمام':1450};
+
+// ---------- shipment state (starts with a live bee shipment) ----------
+let ship={id:'SARD-2026-0217',type:'bees',qty:140,from:'ظهران الجنوب',to:'حائل',min:10,max:18,carrier:'شاحنة تبريد · رحلة عودة إلى حائل'};
+let sim;
+function newSim(){
+  const b=TYPES[ship.type].base;
+  sim={p:0,t:b,h:62,hist:[],fail:false,paused:false,alerted:false,violations:0,start:Date.now(),log:[]};
+  addLog('تم تحميل الشحنة وتثبيت المستشعر');
+}
+function stamp(){const d=new Date();return d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false});}
+function addLog(t,bad){sim.log.unshift({t,bad,at:stamp()});renderLog();}
+function renderLog(){
+  $('#log').innerHTML=sim.log.map(l=>`<li><time>${l.at}</time><span style="color:${l.bad?'var(--alert)':'inherit'}">${l.t}</span></li>`).join('');
+}
+
+// ---------- tick ----------
+function tick(){
+  if(sim.paused||sim.p>=100) return;
+  sim.p=Math.min(100,sim.p+0.7);
+  const ty=TYPES[ship.type];
+  const mid=(ship.min+ship.max)/2;
+  const goal = sim.fail ? ship.max + (ship.max-ship.min)*0.9 + 4 : mid + Math.sin(sim.p/6)*(ship.max-ship.min)*0.12;
+  sim.t += (goal-sim.t)*(sim.fail?0.09:0.25) + (Math.random()-.5)*0.15;
+  sim.h += ((sim.fail?48:62)-sim.h)*0.1 + (Math.random()-.5)*0.6;
+  sim.hist.push(sim.t); if(sim.hist.length>140) sim.hist.shift();
+  const out = sim.t>ship.max || sim.t<ship.min;
+  if(out){ sim.violations++; if(!sim.alerted){ sim.alerted=true;
+      addLog(`تنبيه فوري أُرسل إلى السائق: الحرارة ${sim.t.toFixed(1)}° خارج النطاق`,true);
+      addLog('تنبيه فوري أُرسل إلى صاحب الشحنة مع موقع الشاحنة',true);
+      addLog('اقتراح للسائق: التوقف في أقرب محطة وفحص وحدة التبريد',true);
+      toast('وصل تنبيه إلى السائق وصاحب الشحنة'); } }
+  if(sim.p>=100){ addLog(sim.violations? 'وصلت الشحنة. صدر جواز الجودة مع تسجيل التجاوزات':'وصلت الشحنة سليمة. صدر جواز الجودة: مطابقة'); }
+  if(view==='track') renderTrack(); else if(view==='pass') renderPass();
+  $('#navTrack').classList.toggle('on', out);
+}
+
+// ---------- chart ----------
+function drawChart(svg,data,h,showLive){
+  const W=640,H=h,pl=44,pr=14,pt=14,pb=26;
+  const lo=Math.min(ship.min-(ship.max-ship.min)*.6, ...data), hi=Math.max(ship.max+(ship.max-ship.min)*.6, ...data);
+  const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb), x=i=>pl+i/(Math.max(data.length-1,1))*(W-pl-pr);
+  let s=`<rect x="${pl}" y="${y(ship.max)}" width="${W-pl-pr}" height="${y(ship.min)-y(ship.max)}" fill="var(--mint)" opacity=".13"/>`;
+  [ship.max,ship.min].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--mint)" stroke-dasharray="5 5"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mint)" style="direction:ltr">${v}°</text>`;});
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>`;
+  if(data.length>1){
+    const pts=data.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    s+=`<polyline points="${pts}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>`;
+    const lv=data[data.length-1], bad=lv>ship.max||lv<ship.min;
+    s+=`<circle cx="${x(data.length-1)}" cy="${y(lv)}" r="5.5" fill="${bad?'var(--alert)':'var(--teal)'}"/>`;
+  }
+  s+=`<text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mute)">بداية الرحلة</text><text x="${pl}" y="${H-8}" font-size="12" fill="var(--mute)">${showLive?'الآن':'الاستلام'}</text>`;
+  svg.innerHTML=s;
+}
+
+// ---------- views ----------
+function renderTrack(){
+  const ty=TYPES[ship.type];
+  $('#tTitle').textContent=`${ty.name} · ${ship.qty} صندوقاً`;
+  $('#tSub').textContent=`${ship.id} · ${ship.carrier}`;
+  $('#rFrom').textContent=ship.from; $('#rTo').textContent=ship.to;
+  const xr=600-(560*sim.p/100);
+  $('#rDone').setAttribute('x2',xr); $('#rTruck').setAttribute('transform',`translate(${xr+8} 24)`);
+  $('#kT').textContent=sim.t.toFixed(1)+'°'; $('#kH').textContent=Math.round(sim.h)+'%'; $('#kP').textContent=Math.round(sim.p)+'%';
+  const out=sim.t>ship.max||sim.t<ship.min;
+  $('#kT').style.color=out?'var(--alert)':'';
+  const chip=$('#tChip'); chip.className='chip '+(out?'bad':(sim.p>=100?'ok':'ok'));
+  chip.querySelector('span').textContent= sim.p>=100?'وصلت':(out?'خارج النطاق':'ضمن النطاق');
+  $('#alertBox').hidden=!out;
+  if(out){ $('#alertText').textContent=`الحرارة الآن ${sim.t.toFixed(1)}° والنطاق المسموح من ${ship.min}° إلى ${ship.max}°. أُبلغ السائق وصاحب الشحنة، والشاحنة على بعد ${Math.round(DIST[ship.to]*(1-sim.p/100))} كم من الوجهة.`; }
+  $('#bFail').textContent=sim.fail?'إصلاح التبريد':'محاكاة عطل التبريد';
+  $('#bFail').className='btn '+(sim.fail?'ok':'warn');
+  $('#bPause').textContent=sim.paused?'استئناف':'إيقاف مؤقت';
+  drawChart($('#chart'),sim.hist,200,true);
+}
+function renderPass(){
+  const ty=TYPES[ship.type], d=sim.hist.length?sim.hist:[ty.base];
+  const avg=d.reduce((a,b)=>a+b,0)/d.length, mn=Math.min(...d), mx=Math.max(...d);
+  const ok=sim.violations===0;
+  $('#pId').textContent=`رقم الشحنة ${ship.id}${sim.p<100?' · الرحلة جارية ('+Math.round(sim.p)+'%)':''}`;
+  $('#pSeal').style.background=ok?'var(--mint)':'var(--alert)';
+  $('#pSeal').innerHTML=ok?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>':'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 6v8M12 18h.01"/></svg>';
+  const f=[['الحالة',ok?'<span class="chip ok"><i></i>مطابقة</span>':'<span class="chip bad"><i></i>غير مطابقة</span>'],
+    ['المنتج',`${ty.name} · ${ship.qty} صندوقاً`],['المسار',`${ship.from} إلى ${ship.to}`],['النطاق المطلوب',`من ${ship.min}° إلى ${ship.max}°`],
+    ['متوسط الحرارة',`<span style="direction:ltr;display:inline-block">${avg.toFixed(1)}°</span>`],['أدنى / أعلى',`<span style="direction:ltr;display:inline-block">${mn.toFixed(1)}° / ${mx.toFixed(1)}°</span>`],
+    ['قراءات خارج النطاق',String(sim.violations)],['الناقل',ship.carrier]];
+  $('#pFacts').innerHTML=f.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  drawChart($('#pChart'),d,170,sim.p<100);
+}
+function code(){ // decorative pseudo-code pattern from shipment id
+  let h=0; for(const c of ship.id) h=(h*31+c.charCodeAt(0))>>>0;
+  let s=`<rect width="21" height="21" fill="#fff"/>`;
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0b2a3c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0b2a3c"/>`;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){ if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue; h=(h*1103515245+12345)>>>0; if(h&65536) s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0b2a3c"/>`; }
+  $('#pCode').innerHTML=s+finder(0,0)+finder(14,0)+finder(0,14);
+}
+
+// ---------- booking ----------
+$('#fType').addEventListener('change',e=>{const t=TYPES[e.target.value];$('#fMin').value=t.min;$('#fMax').value=t.max;});
+$('#bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const qty=Math.max(1,Math.min(400,+$('#fQty').value||1)), to=$('#fTo').value, from=$('#fFrom').value;
+  const km=DIST[to]||1000;
+  const offers=[
+    {n:'شاحنة تبريد · رحلة عودة',dep:'الليلة 10:00 م',free:38,tag:'رحلة عودة',f:.55},
+    {n:'شاحنة تبريد متوسطة',dep:'غداً 6:00 ص',free:22,tag:'مساحة جزئية',f:.72},
+    {n:'شاحنة تبريد كاملة',dep:'غداً 2:00 م',free:100,tag:'شاحنة كاملة',f:1.6}
+  ];
+  const per=qty*km*0.006;
+  $('#results').innerHTML=`<h2>${offers.length} شاحنات متجهة إلى ${to}</h2>`+offers.map((o,i)=>{
+    const price=Math.round((o.tag==='شاحنة كاملة'? km*2.9 : per*o.f)/10)*10;
+    return `<div class="truck ${i===0?'best':''}">
+      <div class="ticon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h3l3 3v4h-6"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+      <div style="min-width:0"><h3>${o.n}</h3>
+        <div class="row" style="gap:6px;margin-top:2px"><span class="chip ${i===0?'ok':''}">${i===0?'الأوفر · ':''}${o.tag}</span><span class="hint">تنطلق ${o.dep}</span></div>
+        <div class="hint" style="margin-top:4px">المساحة الشاغرة ${o.free}%</div><div class="cap"><b style="width:${100-o.free}%"></b></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="price">${price.toLocaleString('en-US')} <small>ريال · توضيحي</small></div>
+        <button class="btn" type="button" data-i="${i}" style="padding:8px 14px">احجز</button></div>
+    </div>`}).join('')+`<p class="note">الأسعار أمثلة توضيحية لآلية المقارنة، وتُحسب في النسخة الكاملة من بيانات الناقلين الفعلية.</p>`;
+  $('#results').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{
+    const o=offers[+b.dataset.i];
+    ship={id:'SARD-2026-'+String(Math.floor(300+Math.random()*600)).padStart(4,'0'),type:$('#fType').value,qty,from,to,
+      min:+$('#fMin').value,max:+$('#fMax').value,carrier:`${o.n} · ${o.dep}`};
+    if(ship.min>=ship.max){ship.max=ship.min+1;}
+    newSim(); code(); toast('تم الحجز. بدأ التتبع المباشر'); location.hash='track';
+  });
+  $('#results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+
+// ---------- controls ----------
+$('#bFail').onclick=()=>{ sim.fail=!sim.fail; if(sim.fail){addLog('عطل في وحدة التبريد (محاكاة)',true);} else {addLog('أُصلحت وحدة التبريد وبدأت الحرارة بالعودة'); sim.alerted=false;} renderTrack(); };
+$('#bPause').onclick=()=>{ sim.paused=!sim.paused; renderTrack(); };
+$('#bRestart').onclick=()=>{ newSim(); renderTrack(); };
+
+let tt; function toast(m){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,2600); }
+
+// ---------- routing ----------
+let view='track';
+const map={book:'book',track:'track',passport:'pass',carrier:'carrier'};
+function route(){
+  view=map[location.hash.slice(1)]||'track';
+  ['book','track','pass','carrier'].forEach(v=>$('#v-'+v).hidden=v!==view);
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(view==='track') renderTrack(); if(view==='pass') renderPass();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// carrier trips
+const trips=[
+  {r:'ظهران الجنوب ← الرياض',d:'الليلة',fill:62,items:['فراولة · 60 صندوقاً','عسل · 24 صندوقاً']},
+  {r:'الرياض ← ظهران الجنوب (عودة)',d:'الأحد',fill:35,items:['ألبان · 40 صندوقاً']},
+  {r:'ظهران الجنوب ← حائل',d:'الثلاثاء',fill:88,items:['خلايا نحل · 140 صندوقاً']}
+];
+$('#trips').innerHTML=trips.map(t=>`<div class="panel"><div class="row" style="justify-content:space-between"><h3>${t.r}</h3><span class="chip honey">${t.d}</span></div>
+  <div class="hint" style="margin-top:4px">الإشغال ${t.fill}% · شاغر ${100-t.fill}%</div><div class="cap"><b style="width:${t.fill}%"></b></div>
+  <div class="row" style="gap:6px;margin-top:8px">${t.items.map(i=>`<span class="chip">${i}</span>`).join('')}</div></div>`).join('');
+
+// boot: live bee shipment mid-trip so the demo opens in a working state
+newSim(); for(let i=0;i<55;i++) tick(); code();
+route();
+setInterval(tick,600);
+})();
+</script>
+
+</body>
+</html>
