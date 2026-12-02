@@ -6,34 +6,51 @@
 
 ![غلاف المشروع](cover.png)
 
+## الموقع والديمو
+
+- **الموقع الإلكتروني:** https://h1alwadai.github.io/sard-logistics/
+- **ديمو التطبيق:** https://h1alwadai.github.io/sard-logistics/demo.html
+- **النموذج ثلاثي الأبعاد:** https://h1alwadai.github.io/sard-logistics/truck-3d.html
+
 ## نبذة
 
 منصة رقمية لنقل الشحنات الحساسة بالتبريد، تبدأ بخدمة النحّالين والمزارعين في ظهران الجنوب ومنطقة عسير. تربط أصحاب الشحنات بشاحنات التبريد التي لديها مساحات شاغرة أو رحلات عودة فارغة، فيدفع كل عميل مقابل المساحة التي يحتاجها فقط. ترافق الشحنة مستشعرات تتابع الحرارة والرطوبة لحظياً، وتنبّه السائق وصاحب الشحنة فور ظهور خطر، ثم تصدر «جواز جودة رقمياً» عند الاستلام.
 
 ## المشكلة
 
-- **لا رقابة لحظية:** لا يعلم السائق ولا صاحب الشحنة بعطل التبريد إلا بعد فوات الأوان.
-- **تكلفة الشحن المبرد للكميات الصغيرة:** يضطر صغار المنتجين إلى استئجار شاحنة كاملة أو إلى نقل غير مبرد.
+- **لا رقابة لحظية:** نفقت 140 خلية نحل في الطريق من ظهران الجنوب إلى حائل لأن التبريد تعطّل ولم يعلم أحد.
+- **تكلفة الشحن المبرد للكميات الصغيرة:** مزارع فراولة لم يستطع إيصال إنتاجه إلى الرياض فاضطر لتجميده ثم إتلاف جزء منه.
 - **رحلات العودة الفارغة:** خسارة مالية وبيئية على الناقلين.
 - **غياب الدليل:** لا وسيلة موثوقة تثبت ظروف الشحنة طوال الرحلة.
 
+## منتجات ظهران الجنوب ونطاقات حرارتها
+
+| المنتج | نطاق الحرارة |
+|---|---|
+| فراولة | 1° إلى 4° |
+| تين | 0° إلى 4° |
+| رمان | 5° إلى 8° |
+| فلفل | 7° إلى 10° |
+| طماطم | 10° إلى 15° |
+| خيار | 10° إلى 13° |
+| خلايا نحل | 10° إلى 18° |
+
+نطاقات إرشادية عامة، ويحددها صاحب الشحنة لكل منتج. لا تُجمع في الحجرة الواحدة إلا منتجات تتوافق حرارتها.
+
 ## محتويات المستودع
 
-| المجلد | المحتوى |
+| الملف | المحتوى |
 |---|---|
-| `index.html` | ديمو المنصة: حجز مساحة، تتبع مباشر مع محاكاة عطل التبريد، جواز الجودة، لوحة الناقل |
+| `index.html` | الموقع التعريفي |
+| `demo.html` | ديمو التطبيق: حجز مساحة، تتبع مباشر مع محاكاة عطل التبريد، جواز الجودة، لوحة الناقل |
 | `truck-3d.html` | نموذج ثلاثي الأبعاد تفاعلي للشاحنة التشاركية |
-| `sard_sensor.ino` و `config.example.h` | كود المستشعر على ESP32 مع DHT22، بإنذار محلي وإرسال القراءات إلى الخادم |
-| `SARD_Report_AR.pdf` و `cover.png` | تقرير المشروع (PDF) وصورة الغلاف |
-
-## تشغيل الديمو
-
-افتح `index.html` في المتصفح مباشرة، أو فعّل GitHub Pages من إعدادات المستودع فيصبح الديمو هو الصفحة الرئيسية لرابط المشروع.
+| `sard_sensor.ino` و `config.example.h` | كود المستشعر على ESP32 مع DHT22، بإنذار محلي وإرسال القراءات |
+| `SARD_Report_AR.pdf` و `cover.png` | تقرير المشروع وصورة الغلاف |
 
 ## تشغيل المستشعر
 
 1. ثبّت مكتبتي **DHT sensor library** و **Adafruit Unified Sensor** من مدير المكتبات في Arduino IDE.
-2. ضع الملفين `sard_sensor.ino` و `config.example.h` في مجلد اسمه `sard_sensor` (شرط من Arduino IDE).
+2. ضع الملفين `sard_sensor.ino` و `config.example.h` في مجلد اسمه `sard_sensor`.
 3. انسخ `config.example.h` باسم `config.h` واكتب فيه بيانات الشبكة ونطاق الحرارة.
 4. اختر لوحة **ESP32 Dev Module** وارفع الكود.
 5. افتح الشاشة التسلسلية على 115200. عند خروج الحرارة عن النطاق يضيء الثنائي ويعمل الطنان.
@@ -60,8 +77,7 @@
 
 **SARD Logistics** is a shared cold-chain shipping platform for small producers (beekeepers and farmers) in Dhahran Al-Janoub and the Asir region. It matches shipments with refrigerated trucks that have spare capacity or empty return trips, monitors temperature and humidity in real time with IoT sensors, alerts the driver and the shipment owner the moment readings leave the allowed range, and issues a **Digital Quality Passport** on delivery.
 
-- `index.html`, `truck-3d.html` — interactive web demo and 3D truck model (open in any browser)
-- `sard_sensor.ino`, `config.example.h` — ESP32 + DHT22 sensor node with local alarm and JSON upload
-- `SARD_Report_AR.pdf` — project report (Arabic)
+- Website: https://h1alwadai.github.io/sard-logistics/
+- App demo: https://h1alwadai.github.io/sard-logistics/demo.html
 
-Team: Hussein Mesfer Al-Wadai (trainee), supervised by Eng. Abdullah Mohammed Al-Wadai — Technical College, Dhahran Al-Janoub (TVTC).
+Team: Hussein Mesfer Al-Wadai (trainee), supervised by Eng. Abdullah Mohammed Al-Wadai, Technical College, Dhahran Al-Janoub (TVTC).
